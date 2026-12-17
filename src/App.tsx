@@ -391,14 +391,19 @@ const mergeWiktionaryEntries = (entryGroups: DictionaryEntry[][]): DictionaryEnt
 };
 
 const ROTATION_FADE_DURATION_MS = 180;
+const START_PAGE_EXIT_DURATION_MS = 220;
+const GAME_PAGE_ENTER_DURATION_MS = 280;
 
 function App() {
   const showTestControls = new URLSearchParams(window.location.search).get("test") === "1";
   const [gameStarted, setGameStarted] = useState(false);
+  const [startingGame, setStartingGame] = useState(false);
+  const [startStage, setStartStage] = useState<"setup" | "leaving" | "loading" | "revealing">("setup");
+  const [startOverlayVisible, setStartOverlayVisible] = useState(true);
   const [gameEnded, setGameEnded] = useState(false);
   const [showDownloadChoices, setShowDownloadChoices] = useState(false);
   const [gameInstance, setGameInstance] = useState(0);
-  const [groupSize, setGroupSize] = useState("");
+  const [gameMode, setGameMode] = useState<"Ask AI" | "Hint">("Hint");
   const [searchTerm, setSearchTerm] = useState("");
   const [searchedTerm, setSearchedTerm] = useState("");
   const [dictionaryEntries, setDictionaryEntries] = useState<DictionaryEntry[]>([]);
@@ -414,6 +419,7 @@ function App() {
   const [lookupGrid, setLookupGrid] = useState<LookupGridCell[]>(() => Array(16).fill(null));
   const [lookupRequests, setLookupRequests] = useState<DictionaryLookupRequest[]>([]);
   const lookupRequestSequence = useRef(0);
+  const startGameTimer = useRef<number | null>(null);
   const appShellRef = useRef<HTMLDivElement | null>(null);
   const faceMeControlsRef = useRef<HTMLElement | null>(null);
 
@@ -426,7 +432,31 @@ function App() {
   useEffect(() => () => {
     activeLookup.current?.abort();
     if (rotationTimer.current !== null) window.clearTimeout(rotationTimer.current);
+    if (startGameTimer.current !== null) window.clearTimeout(startGameTimer.current);
   }, []);
+
+  const beginGameAfterLoading = () => {
+    if (startingGame || startGameTimer.current !== null) return;
+    setStartingGame(true);
+    setStartStage("leaving");
+    startGameTimer.current = window.setTimeout(() => {
+      setStartStage("loading");
+      startGameTimer.current = window.setTimeout(() => {
+        startGameActivity({
+          puzzle: "Puzzle 1",
+          gameMode,
+        });
+        setGameStarted(true);
+        setStartStage("revealing");
+        startGameTimer.current = window.setTimeout(() => {
+          setStartOverlayVisible(false);
+          setStartStage("setup");
+          setStartingGame(false);
+          startGameTimer.current = null;
+        }, GAME_PAGE_ENTER_DURATION_MS);
+      }, 3000);
+    }, START_PAGE_EXIT_DURATION_MS);
+  };
 
   const rotatePage = (nextRotation: number, direction: "top" | "right" | "bottom" | "left") => {
     logActivity("page_rotation_requested", {
@@ -627,6 +657,7 @@ function App() {
         className="app-shell"
         data-rotation={rotation}
         data-rotation-transition={rotationTransition}
+        data-game-transition={startStage === "revealing" ? "entering" : "idle"}
       >
         <h1>My Connections Game</h1>
         <form className="web-search" role="search" onSubmit={handleSearch}>
@@ -727,6 +758,7 @@ function App() {
             rotation={rotation}
             rotationTransition={rotationTransition}
             showTestControls={showTestControls}
+            hintButtonLabel={gameMode}
             onWordGridChange={setLookupGrid}
             onRestartRequested={resetPageForRestart}
           />
@@ -882,39 +914,51 @@ function App() {
           ⏹
         </button>
       )}
-      {!gameStarted && !gameEnded && (
-        <div className="start-game-overlay" role="dialog" aria-modal="true" aria-label="Start game">
-          <div className="start-game-content">
-            <label className="start-game-group-size">
-              Group size (optional)
-              <input
-                type="number"
-                min="1"
-                max="20"
-                inputMode="numeric"
-                value={groupSize}
-                onChange={(event) => setGroupSize(event.target.value)}
-              />
-            </label>
-            <button
-              className="start-game-button"
-              data-activity-button="start-game"
-              type="button"
-              autoFocus
-              onClick={() => {
-                const parsedGroupSize = Number.parseInt(groupSize, 10);
-                startGameActivity({
-                  puzzle: "Puzzle 1",
-                  groupSize: Number.isFinite(parsedGroupSize) && parsedGroupSize > 0
-                    ? parsedGroupSize
-                    : null,
-                });
-                setGameStarted(true);
-              }}
-            >
-              Start Game
-            </button>
-          </div>
+      {startOverlayVisible && !gameEnded && (
+        <div
+          className={`start-game-overlay start-game-overlay-setup${startStage === "revealing" ? " is-revealing" : ""}`}
+          role={startStage === "revealing" ? undefined : "dialog"}
+          aria-modal={startStage === "revealing" ? undefined : true}
+          aria-hidden={startStage === "revealing"}
+          aria-label={startStage === "revealing" ? undefined : "Start game"}
+        >
+          {startStage === "loading" ? (
+            <div className="start-game-loading" role="status" aria-live="polite">
+              <span>Loading</span>
+              <span className="start-game-loading-dots" aria-hidden="true">
+                <span>.</span><span>.</span><span>.</span>
+              </span>
+            </div>
+          ) : startStage !== "revealing" ? (
+            <div className={`start-game-content${startStage === "leaving" ? " is-leaving" : ""}`}>
+              <div className="start-game-mode" role="group" aria-labelledby="start-game-mode-label">
+                <span className="start-game-mode-heading" id="start-game-mode-label">Game mode:</span>
+                {(["Ask AI", "Hint"] as const).map((mode) => (
+                  <label className="start-game-mode-option" key={mode}>
+                    <input
+                      type="radio"
+                      name="game-mode"
+                      value={mode}
+                      checked={gameMode === mode}
+                      disabled={startingGame}
+                      onChange={() => setGameMode(mode)}
+                    />
+                    <span>{mode}</span>
+                  </label>
+                ))}
+              </div>
+              <button
+                className="start-game-button"
+                data-activity-button="start-game"
+                type="button"
+                disabled={startingGame}
+                autoFocus
+                onClick={beginGameAfterLoading}
+              >
+                Start Game
+              </button>
+            </div>
+          ) : null}
         </div>
       )}
       {gameEnded && (
@@ -980,6 +1024,9 @@ function App() {
                 setShowDownloadChoices(false);
                 setGameEnded(false);
                 setGameStarted(false);
+                setStartOverlayVisible(true);
+                setStartStage("setup");
+                setStartingGame(false);
                 setLookupStatus("idle");
                 setSearchedTerm("");
                 setDictionaryEntries([]);

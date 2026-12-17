@@ -45,6 +45,7 @@ const Game = ({
   rotation,
   rotationTransition,
   showTestControls,
+  hintButtonLabel,
   onWordGridChange,
   onRestartRequested,
 }: {
@@ -55,6 +56,7 @@ const Game = ({
   rotation: number;
   rotationTransition: "idle" | "fade-out" | "fade-in";
   showTestControls: boolean;
+  hintButtonLabel: "Ask AI" | "Hint";
   onWordGridChange: (cells: LookupGridCell[]) => void;
   onRestartRequested: () => void;
 }) => {
@@ -344,7 +346,7 @@ const Game = ({
               disabled={isGameOver}
               onClick={onHint}
             >
-              Hint
+              {hintButtonLabel}
             </button>
             {showTestControls && (
               <>
