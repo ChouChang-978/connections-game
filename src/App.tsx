@@ -123,6 +123,7 @@ const LookupMatrix = ({
   cells,
   openRequests,
   rotation,
+  rotationTransition,
   disabled,
   onLookup,
 }: {
@@ -130,44 +131,65 @@ const LookupMatrix = ({
   cells: LookupGridCell[];
   openRequests: DictionaryLookupRequest[];
   rotation: number;
+  rotationTransition: "idle" | "fade-out" | "fade-in";
   disabled: boolean;
   onLookup: (word: string, row: number, column: number, side: LookupGridSide, panelPosition: { left: number; top: number; panelSize: number }) => void;
 }) => {
   const sideRotation = side === "right" ? 90 : side === "left" ? -90 : 0;
   const matrixRotation = ((rotation - sideRotation) % 360 + 360) % 360;
+  const isQuarterTurn = Math.round(matrixRotation / 90) % 2 !== 0;
+  const matrixWidth = 4 * 32 + 3 * 3;
+  const matrixHeight = 4 * 22 + 3 * 3;
+  const frameSize = Math.max(matrixWidth, matrixHeight);
+  const isSide = side === "left" || side === "right";
+  const matrixCenterOffsetX = isSide && isQuarterTurn ? 20 : side === "bottom" && isQuarterTurn ? -20 : 0;
+  const matrixCenterOffsetY = isSide && !isQuarterTurn ? -20 : side === "bottom" && !isQuarterTurn ? 20 : 0;
 
   return (
     <div
-      className="word-lookup-matrix"
-      role="group"
-      aria-label={`Dictionary lookup positions on the ${side} side`}
-      style={{ transform: `rotate(${matrixRotation}deg)` }}
+      className={`word-lookup-matrix-frame${side === "bottom" && isQuarterTurn ? " bottom-quarter-turn" : ""}`}
+      data-rotation-transition={rotationTransition}
+      style={{
+        width: `${frameSize}px`,
+        height: `${frameSize}px`,
+      }}
     >
-      {Array.from({ length: 16 }, (_value, index) => {
-        const row = Math.floor(index / 4) + 1;
-        const column = (index % 4) + 1;
-        const cell = cells[index] ?? null;
-        const word = cell?.word ?? null;
-        const sameSideRequests = openRequests.filter((request) => request.side !== side);
-        return (
-          <button
-            key={`${side}-${row}-${column}`}
-            className={`word-lookup-matrix-button${cell?.solvedDifficulty ? ` solved-${cell.solvedDifficulty}` : ""}`}
-            data-activity-button={`word-lookup-${side}-r${row}c${column}`}
-            type="button"
-            disabled={!word || disabled}
-            aria-label={word
-              ? `Look up the word at row ${row}, column ${column}`
-              : `No word at row ${row}, column ${column}`}
-            onClick={(event) => {
-              if (!word) return;
-              const matrix = event.currentTarget.closest<HTMLElement>(".word-lookup-matrix");
-              if (!matrix) return;
-              onLookup(word, row, column, side, getLookupPanelPosition(matrix, side, sameSideRequests));
-            }}
-          />
-        );
-      })}
+      <div
+        className="word-lookup-matrix"
+        role="group"
+        aria-label={`Dictionary lookup positions on the ${side} side`}
+        style={{
+          top: `calc(50% + ${matrixCenterOffsetY}px)`,
+          left: `calc(50% + ${matrixCenterOffsetX}px)`,
+          transform: `translate(-50%, -50%) rotate(${matrixRotation}deg)`,
+        }}
+      >
+        {Array.from({ length: 16 }, (_value, index) => {
+          const row = Math.floor(index / 4) + 1;
+          const column = (index % 4) + 1;
+          const cell = cells[index] ?? null;
+          const word = cell?.word ?? null;
+          const sameSideRequests = openRequests.filter((request) => request.side !== side);
+          return (
+            <button
+              key={`${side}-${row}-${column}`}
+              className={`word-lookup-matrix-button${!word && !cell?.solvedDifficulty ? " is-empty" : ""}${cell?.solvedDifficulty ? ` solved-${cell.solvedDifficulty}` : ""}`}
+              data-activity-button={`word-lookup-${side}-r${row}c${column}`}
+              type="button"
+              disabled={!word || disabled}
+              aria-label={word
+                ? `Look up the word at row ${row}, column ${column}`
+                : `No word at row ${row}, column ${column}`}
+              onClick={(event) => {
+                if (!word) return;
+                const matrix = event.currentTarget.closest<HTMLElement>(".word-lookup-matrix");
+                if (!matrix) return;
+                onLookup(word, row, column, side, getLookupPanelPosition(matrix, side, sameSideRequests));
+              }}
+            />
+          );
+        })}
+      </div>
     </div>
   );
 };
@@ -371,6 +393,7 @@ const mergeWiktionaryEntries = (entryGroups: DictionaryEntry[][]): DictionaryEnt
 const ROTATION_FADE_DURATION_MS = 180;
 
 function App() {
+  const showTestControls = new URLSearchParams(window.location.search).get("test") === "1";
   const [gameStarted, setGameStarted] = useState(false);
   const [gameEnded, setGameEnded] = useState(false);
   const [showDownloadChoices, setShowDownloadChoices] = useState(false);
@@ -703,6 +726,7 @@ function App() {
             onSubmitAvailabilityChange={setSubmitAvailable}
             rotation={rotation}
             rotationTransition={rotationTransition}
+            showTestControls={showTestControls}
             onWordGridChange={setLookupGrid}
             onRestartRequested={resetPageForRestart}
           />
@@ -765,6 +789,7 @@ function App() {
             cells={lookupGrid}
             openRequests={lookupRequests}
             rotation={rotation}
+            rotationTransition={rotationTransition}
             disabled={rotationTransition !== "idle"}
             onLookup={lookupWordAtPosition}
           />
@@ -794,6 +819,7 @@ function App() {
             cells={lookupGrid}
             openRequests={lookupRequests}
             rotation={rotation}
+            rotationTransition={rotationTransition}
             disabled={rotationTransition !== "idle"}
             onLookup={lookupWordAtPosition}
           />
@@ -823,6 +849,7 @@ function App() {
             cells={lookupGrid}
             openRequests={lookupRequests}
             rotation={rotation}
+            rotationTransition={rotationTransition}
             disabled={rotationTransition !== "idle"}
             onLookup={lookupWordAtPosition}
           />

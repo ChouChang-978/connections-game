@@ -1,6 +1,7 @@
 export type WordGroup = {
   description: string;
   className?: string;
+  // The single anchor word shown in the spoiler-light Hint window.
   hint: string;
   words: string[];
 };
@@ -23,25 +24,25 @@ export const gameDataSets: GameData[] = [
       {
         description: "GARDENING NOUNS/VERBS",
         className: "easy",
-        hint: "Read them once as a list, then as instructions.",
+        hint: "PLANT",
         words: ["PLANT", "SEED", "WATER", "WEED"],
       },
       {
         description: "SHADES OF GREEN",
         className: "medium",
-        hint: "A painter and a park ranger might both recognize these.",
+        hint: "MINT",
         words: ["OLIVE", "FOREST", "LIME", "MINT"],
       },
       {
         description: "USED TO HIT A BALL IN SPORTS",
         className: "hard",
-        hint: "Different games, similar follow-through.",
+        hint: "RACKET",
         words: ["BAT", "MALLET", "RACKET", "STICK"],
       },
       {
         description: "WORDS BEFORE “DRUM”",
         className: "tricky",
-        hint: "A familiar compound may be hiding in the second half.",
+        hint: "STEEL",
         words: ["EAR", "KETTLE", "OIL", "STEEL"],
       },
     ],
@@ -57,25 +58,25 @@ export const gameDataSets: GameData[] = [
       {
         description: "SHADES OF RED",
         className: "easy",
-        hint: "A palette can borrow names from everyday things.",
+        hint: "BRICK",
         words: ["BRICK", "CHERRY", "ROSE", "RUBY"],
       },
       {
         description: "USED TO REDIRECT TRAFFIC",
         className: "medium",
-        hint: "Think of a road crew working around a detour.",
+        hint: "FLARE",
         words: ["BARRIER", "CONE", "FLAG", "FLARE"],
       },
       {
         description: "COLOR HOMOPHONES",
         className: "hard",
-        hint: "Try hearing them beside a paintbox.",
+        hint: "CHORAL",
         words: ["BLEW", "CHORAL", "READ", "ROWS"],
       },
       {
         description: "COLORS WITH THEIR FIRST LETTERS CHANGED",
         className: "tricky",
-        hint: "A one-letter adjustment at the beginning changes the picture.",
+        hint: "PREEN",
         words: ["CLUE", "FROWN", "MELLOW", "PREEN"],
       },
     ],
@@ -91,25 +92,25 @@ export const gameDataSets: GameData[] = [
       {
         description: "YELLOW-BROWN SHADES",
         className: "easy",
-        hint: "Look beyond the first thing each word brings to mind.",
+        hint: "CAMEL",
         words: ["BEIGE", "CAMEL", "KHAKI", "TAN"],
       },
       {
         description: "USED IN BUILDING A FIRE",
         className: "medium",
-        hint: "An outdoor evening may bring these together.",
+        hint: "TINDER",
         words: ["KINDLING", "LOG", "MATCH", "TINDER"],
       },
       {
         description: "RHYMES",
         className: "hard",
-        hint: "Their endings have more in common than their spellings suggest.",
+        hint: "FRYER",
         words: ["CHOIR", "FIRE", "LIAR", "FRYER"],
       },
       {
         description: "START TO CRY, WITH “UP”",
         className: "tricky",
-        hint: "A brief expression may be completed after each.",
+        hint: "CHOKE",
         words: ["CHOKE", "MIST", "TEAR", "WELL"],
       },
     ],
@@ -125,25 +126,25 @@ export const gameDataSets: GameData[] = [
       {
         description: "USED TO FIX A FLAT",
         className: "easy",
-        hint: "A roadside stop could make this set useful.",
+        hint: "CHOCK",
         words: ["CHOCK", "JACK", "TIRE", "WRENCH"],
       },
       {
         description: "NUMBER ANAGRAMS",
         className: "medium",
-        hint: "Numbers can hide in plain sight when their letters move.",
+        hint: "ETHER",
         words: ["EON", "ETHER", "NET", "TOW"],
       },
       {
         description: "HOMOPHONES OF GREEK LETTERS",
         className: "hard",
-        hint: "One old alphabet is best approached by ear.",
+        hint: "PIE",
         words: ["MOO", "NEW", "PIE", "ROW"],
       },
       {
         description: "WORDS AFTER “COPY”",
         className: "tricky",
-        hint: "A desktop shortcut points toward the connection.",
+        hint: "EDITOR",
         words: ["CAT", "EDITOR", "PASTE", "THAT"],
       },
     ],
@@ -159,25 +160,25 @@ export const gameDataSets: GameData[] = [
       {
         description: "FASTENING VERBS",
         className: "easy",
-        hint: "What might you do before heading out?",
+        hint: "ZIP",
         words: ["BUCKLE", "BUTTON", "SNAP", "ZIP"],
       },
       {
         description: "USED TO VIEW A BIOLOGICAL SAMPLE",
         className: "medium",
-        hint: "A biology lab is the setting; the roles differ.",
+        hint: "SPECIMEN",
         words: ["MICROSCOPE", "SLIDE", "SPECIMEN", "STAIN"],
       },
       {
         description: "PROVERBIAL THINGS TO KICK",
         className: "hard",
-        hint: "Some phrases are meant literally, others figuratively.",
+        hint: "HABIT",
         words: ["CAN", "HABIT", "HORNETS’ NEST", "TIRES"],
       },
       {
         description: "BEGINNING WITH DOUBLE LETTERS",
         className: "tricky",
-        hint: "Pay close attention to the openings.",
+        hint: "AARDVARK",
         words: ["AARDVARK", "EERIE", "LLAMA", "OOZE"],
       },
     ],
@@ -193,25 +194,25 @@ export const gameDataSets: GameData[] = [
       {
         description: "PLAYGROUND VERBS",
         className: "easy",
-        hint: "Picture a schoolyard at recess.",
+        hint: "DODGE",
         words: ["DODGE", "HIDE", "HOP", "TAG"],
       },
       {
         description: "SHADES OF BLACK",
         className: "medium",
-        hint: "Nature and a dark palette overlap.",
+        hint: "ONYX",
         words: ["EBONY", "JET", "ONYX", "RAVEN"],
       },
       {
         description: "HOMOPHONES",
         className: "hard",
-        hint: "Let sound take the lead.",
+        hint: "YOU",
         words: ["EWE", "U", "YEW", "YOU"],
       },
       {
         description: "WORDS BEFORE “NUT”",
         className: "tricky",
-        hint: "A snack aisle and a tree could both help.",
+        hint: "BRAZIL",
         words: ["BRAZIL", "BUTTER", "DOUGH", "PINE"],
       },
     ],

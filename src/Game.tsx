@@ -44,6 +44,7 @@ const Game = ({
   onSubmitAvailabilityChange,
   rotation,
   rotationTransition,
+  showTestControls,
   onWordGridChange,
   onRestartRequested,
 }: {
@@ -53,6 +54,7 @@ const Game = ({
   onSubmitAvailabilityChange: (available: boolean) => void;
   rotation: number;
   rotationTransition: "idle" | "fade-out" | "fade-in";
+  showTestControls: boolean;
   onWordGridChange: (cells: LookupGridCell[]) => void;
   onRestartRequested: () => void;
 }) => {
@@ -344,15 +346,19 @@ const Game = ({
             >
               Hint
             </button>
-            <button
-              className="game-control-button"
-              data-activity-button="show-answers"
-              aria-expanded={showAnswers}
-              onClick={() => setShowAnswers(!showAnswers)}
-            >
-              {showAnswers ? "Hide Answers" : "Show Answers"}
-            </button>
-            <button className="game-control-button" data-activity-button="restart-round" onClick={onRestart}>Restart</button>
+            {showTestControls && (
+              <>
+                <button
+                  className="game-control-button"
+                  data-activity-button="show-answers"
+                  aria-expanded={showAnswers}
+                  onClick={() => setShowAnswers(!showAnswers)}
+                >
+                  {showAnswers ? "Hide Answers" : "Show Answers"}
+                </button>
+                <button className="game-control-button" data-activity-button="restart-round" onClick={onRestart}>Restart</button>
+              </>
+            )}
             <button className="game-control-button" data-activity-button="next-round" onClick={onNext}>Next</button>
           </div>
         </div>

@@ -2,30 +2,30 @@
   margin: auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-row-gap: 10px;
-  grid-column-gap: 10px;
-  width: 720px;
+  grid-row-gap: 8px;
+  grid-column-gap: 8px;
+  width: 610px;
 }
 
 @media only screen and (max-width: 640px) {
   .board {
-    margin: 0;
+    margin: 0 auto;
     grid-row-gap: 6px;
     grid-column-gap: 6px;
-    width: 100%;
+    width: 92vw;
   }
 }
 
 @media only screen and (min-width: 641px) and (max-width: 1000px) {
   .board {
-    width: min(720px, calc(100vw - 300px));
+    width: min(610px, calc(92vw - 276px));
   }
 
   .board .item {
     box-sizing: border-box;
     width: 100%;
-    height: min(70px, calc((100vw - 414px) / 4));
+    height: min(59px, calc(21.16vw - 87.6px));
     overflow-wrap: anywhere;
-    font-size: clamp(12px, calc((100vw - 384px) / 30), 16px);
+    font-size: clamp(10px, calc((100vw - 384px) / 35.4), 14px);
   }
 }

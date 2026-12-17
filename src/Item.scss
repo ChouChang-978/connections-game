@@ -1,11 +1,11 @@
 .item {
-  height: 70px;
+  height: 59px;
   width: 100%;
   margin: 0;
   box-sizing: border-box;
   overflow-wrap: anywhere;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 16px;
   &.selected {
     button {
       background-color: #ddd;
@@ -146,7 +146,7 @@ $item-correction: $full-spacing / 4;
 
 @media only screen and (max-width: 640px) {
   .item {
-    height: calc(25vw - $item-correction);
+    height: calc(23vw - $item-correction);
     width: 100%;
   }
 }

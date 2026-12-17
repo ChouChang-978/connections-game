@@ -1,7 +1,7 @@
 @use "Item.scss" as item;
 
 .solved-group {
-  height: 70px;
+  height: 60px;
   grid-column-end: span 4;
   width: 100%;
   background-color: lightblue;
@@ -11,7 +11,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 16px;
   .title {
     font-weight: bold;
   }
@@ -35,7 +35,7 @@ $solved-full-padding: item.$outer-padding * 2;
 
 @media only screen and (max-width: 640px) {
   .solved-group {
-    height: calc(25vw - $ic);
-    width: calc(100vw - $solved-full-padding);
+    height: calc(23vw - $ic);
+    width: 100%;
   }
 }
